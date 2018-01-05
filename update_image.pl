@@ -121,6 +121,7 @@ while (@ARGV > 0){
         shift;
     }
     elsif (/^-capp_binary_filename/i){
+        #This filename is necessary if the file exists, but if it's not given, we add a blank partition
         $capp_binary_filename = $ARGV[1] or die "Bad command line arg given: execting a config type.\n";
         shift;
     }
@@ -316,8 +317,6 @@ sub processConvergedSections {
     $sections{OCC}{out}         = "$occ_binary_filename.ecc";
     $sections{BOOTKERNEL}{in}   = "$binary_dir/$bootkernel_filename";
     $sections{BOOTKERNEL}{out}  = "$scratch_dir/$bootkernel_filename";
-    $sections{CAPP}{in}         = "$capp_binary_filename";
-    $sections{CAPP}{out}        = "$scratch_dir/cappucode.bin.ecc";
     $sections{VERSION}{in}      = "$openpower_version_filename";
     $sections{VERSION}{out}     = "$scratch_dir/openpower_pnor_version.bin";
     $sections{IMA_CATALOG}{in}  = "$ima_catalog_binary_filename";
@@ -434,6 +433,20 @@ sub processConvergedSections {
             print "WARNING: CVPD partition is not found, including blank binary instead\n";
             run_command("mkdir -p $hb_binary_dir");
             run_command("dd if=/dev/zero of=$sections{CVPD}{in} bs=1024 count=4");
+        }
+    }
+
+    # Populate CAPP partition if it exists in the layout
+    if(checkForPnorPartition("CAPP", $parsed_pnor_layout))
+    {
+        $sections{CAPP}{in} = "$capp_binary_filename";
+        $sections{CAPP}{out}    = "$scratch_dir/cappucode.bin.ecc";
+        unless(-e $sections{CAPP}{in})
+        {
+            #Create blank 4k image
+            print "WARNING: CAPP partition is not found, including blank binary instead\n";
+            run_command("mkdir -p $hb_binary_dir");
+            run_command("dd if=/dev/zero of=$sections{CAPP}{in} bs=1024 count=4");
         }
     }
 
