@@ -423,6 +423,20 @@ sub processConvergedSections {
         $sections{OCMBFW}{out}       = "$ocmbfw_binary_filename";
     }
 
+    # Populate CVPD partition if it exists in the layout
+    if(checkForPnorPartition("CVPD", $parsed_pnor_layout))
+    {
+        $sections{CVPD}{in} = "$hb_binary_dir/cvpd.bin";
+        $sections{CVPD}{out}    = "$scratch_dir/cvpd.bin.ecc";
+        unless(-e $sections{CVPD}{in})
+        {
+            #Create blank 4k image
+            print "WARNING: CVPD partition is not found, including blank binary instead\n";
+            run_command("mkdir -p $hb_binary_dir");
+            run_command("dd if=/dev/zero of=$sections{CVPD}{in} bs=1024 count=4");
+        }
+    }
+
     # Build up the system bin files specification
     my $system_bin_files;
     foreach my $section (keys %sections)

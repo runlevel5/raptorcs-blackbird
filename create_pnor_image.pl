@@ -218,6 +218,7 @@ if ($release eq "p9"){
     $build_pnor_command .= " --binFile_HDAT $hdat_binary_filename" if -e $hdat_binary_filename;
 }
 if ($release eq "p8"){
+    $build_pnor_command .= " --binFile_CVPD $scratch_dir/cvpd.bin.ecc";
     $build_pnor_command .= " --binFile_SBEC $scratch_dir/$sbec_binary_filename";
     $build_pnor_command .= " --binFile_WINK $scratch_dir/$wink_binary_filename";
 } else {
