@@ -50,6 +50,7 @@
 #include <libstb/trustedboot.h>
 #include <phys-map.h>
 #include <imc.h>
+#include <ast.h>
 
 enum proc_gen proc_gen;
 unsigned int pcie_max_link_speed;
@@ -568,6 +569,15 @@ void __noreturn load_and_boot_kernel(bool is_reboot)
 	stdoutp = dt_prop_get_def(dt_chosen, "linux,stdout-path", NULL);
 	prlog(PR_DEBUG, "INIT: stdout-path: %s\n", stdoutp ? stdoutp : "");
 
+	/* Indicate skiboot done */
+	/* HACK
+	 * Ideally we'd update CFAM 0x283c with a new ISTEP (e.g. 22,0)
+	 * here, but skiboot doesn't seem to have any existing methods
+	 * to access the scratchpad data over FSI.  Instead, we use BMC
+	 * LPC scratch register 0x60 bit 2 (OEM1) to indicate skiboot
+	 * has completed execution.
+	 */
+	ast_ahb_writel(ast_ahb_readl(LPC_BTIMSR) | (0x1 << 2), LPC_BTIMSR);
 
 	printf("INIT: Starting kernel at 0x%llx, fdt at %p %u bytes)\n",
 	       kernel_entry, fdt, fdt_totalsize(fdt));
