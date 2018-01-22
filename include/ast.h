@@ -36,6 +36,7 @@
 
 /* LPC registers */
 #define LPC_BASE		0x1e789000
+#define LPC_BTIMSR		(LPC_BASE + 0x60)
 #define LPC_HICR6		(LPC_BASE + 0x80)
 #define LPC_HICR7		(LPC_BASE + 0x88)
 #define LPC_HICR8		(LPC_BASE + 0x8c)
