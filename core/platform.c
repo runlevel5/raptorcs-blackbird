@@ -60,8 +60,8 @@ static int64_t opal_cec_reboot(void)
 
 	console_complete_flush();
 
-	/* Try fast-reset unless explicitly disabled */
-	if (!nvram_query_eq("fast-reset","0"))
+	/* Don't try fast-reset unless explicitly enabled */
+	if (nvram_query_eq("fast-reset","1"))
 		fast_reboot();
 
 	if (platform.cec_reboot)
