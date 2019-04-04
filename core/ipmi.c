@@ -199,8 +199,16 @@ void ipmi_flush(void)
 	if (!ipmi_present())
 		return;
 
-	while (ipmi_backend->poll())
+	/*
+	 * BT response handling relies on a timer. Run timers once in
+	 * a while.
+	 *
+	 * TODO (clg): implement a timeout for IPMI synchronous messages
+	 */
+	while (ipmi_backend->poll()) {
+		check_timers(0);
 		time_wait_ms(10);
+	}
 }
 
 static void ipmi_read_event_complete(struct ipmi_msg *msg)
