@@ -4,7 +4,7 @@
 ################################################################################
 
 MACHINE_XML_VERSION ?= $(call qstrip,$(BR2_OPENPOWER_MACHINE_XML_VERSION))
-MACHINE_XML_SITE = https://scm.raptorcs.com/scm/git/talos-xml
+MACHINE_XML_SITE = https://scm.raptorcs.com/scm/git/blackbird-xml
 MACHINE_XML_SITE_METHOD = git
 
 MACHINE_XML_LICENSE = Apache-2.0

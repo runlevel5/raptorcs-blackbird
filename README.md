@@ -24,12 +24,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for howto contribute code.
 
 ## Building an image
 
-To build an image for a Talos system:
+To build an image for a Blackbird system:
 
 ```
 git clone --recursive git@github.com:open-power/op-build.git
 cd op-build
-./op-build talos_defconfig && ./op-build
+./op-build blackbird_defconfig && ./op-build
 ```
 
 There are also default configurations for other platforms in

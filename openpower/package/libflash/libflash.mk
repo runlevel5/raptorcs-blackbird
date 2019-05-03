@@ -4,8 +4,8 @@
 #
 ################################################################################
 
-LIBFLASH_VERSION = 9858186353f2203fe477f316964e03609d12fd1d
-LIBFLASH_SITE = https://scm.raptorcs.com/scm/git/talos-skiboot
+LIBFLASH_VERSION = c81f9d66592dc2a7cf7f6c59c3def5cee0638c1f
+LIBFLASH_SITE = https://scm.raptorcs.com/scm/git/blackbird-skiboot
 LIBFLASH_SITE_METHOD = git
 
 LIBFLASH_INSTALL_STAGING = YES

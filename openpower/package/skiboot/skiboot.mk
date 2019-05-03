@@ -6,7 +6,7 @@
 
 SKIBOOT_VERSION = $(call qstrip,$(BR2_SKIBOOT_VERSION))
 
-SKIBOOT_SITE = https://scm.raptorcs.com/scm/git/talos-skiboot
+SKIBOOT_SITE = https://scm.raptorcs.com/scm/git/blackbird-skiboot
 SKIBOOT_SITE_METHOD = git
 SKIBOOT_LICENSE = Apache-2.0
 SKIBOOT_LICENSE_FILES = LICENCE

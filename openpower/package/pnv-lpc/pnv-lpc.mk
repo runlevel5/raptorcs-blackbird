@@ -5,7 +5,7 @@
 ################################################################################
 
 PNV_LPC_VERSION = 90e170cab6ff2fb1e1771972402e1d426448544c
-PNV_LPC_SITE = https://scm.raptorcs.com/scm/git/talos-skiboot
+PNV_LPC_SITE = https://scm.raptorcs.com/scm/git/blackbird-skiboot
 PNV_LPC_SITE_METHOD = git
 
 PNV_LPC_INSTALL_TARGET = YES
