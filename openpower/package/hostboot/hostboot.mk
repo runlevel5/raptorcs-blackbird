@@ -4,7 +4,7 @@
 #
 ################################################################################
 HOSTBOOT_VERSION = $(call qstrip,$(BR2_HOSTBOOT_VERSION))
-HOSTBOOT_SITE = https://scm.raptorcs.com/scm/git/talos-hostboot
+HOSTBOOT_SITE = https://scm.raptorcs.com/scm/git/blackbird-hostboot
 HOSTBOOT_SITE_METHOD = git
 
 HOSTBOOT_LICENSE = Apache-2.0
