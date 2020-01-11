@@ -670,7 +670,7 @@ else
     run_command("ecc --inject $scratch_dir/hostboot.temp.bin --output $scratch_dir/secboot.bin.ecc --p8");
 
     #Stage SBEC image
-    if(-e $memd_binary_filename)
+    if(-e $sbec_binary_filename)
     {
         run_command("cp $hb_binary_dir/$sbec_binary_filename $scratch_dir/");
     }
