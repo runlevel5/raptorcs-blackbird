@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-PNV_LPC_VERSION = c81f9d66592dc2a7cf7f6c59c3def5cee0638c1f
+PNV_LPC_VERSION = 852ac62f47cce2d442f9296641fcda9cfecce041
 PNV_LPC_SITE = https://scm.raptorcs.com/scm/git/blackbird-skiboot
 PNV_LPC_SITE_METHOD = git
 
