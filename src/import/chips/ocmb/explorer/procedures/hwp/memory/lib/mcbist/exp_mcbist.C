@@ -57,7 +57,7 @@ fapi2::ReturnCode freq<mss::mc_type::EXPLORER, fapi2::TARGET_TYPE_OCMB_CHIP>(
     uint64_t& o_value)
 {
     // Each OCMB only has one MEM_PORT
-    for (const auto l_port : mss::find_targets<fapi2::TARGET_TYPE_MEM_PORT>(i_target))
+    for (const auto &l_port : mss::find_targets<fapi2::TARGET_TYPE_MEM_PORT>(i_target))
     {
         return attr::get_freq(l_port, o_value);
     }

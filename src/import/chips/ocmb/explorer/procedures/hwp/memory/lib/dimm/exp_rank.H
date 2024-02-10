@@ -134,7 +134,7 @@ inline fapi2::ReturnCode ranks_on_dimm_helper<mss::mc_type::EXPLORER>(const fapi
     FAPI_TRY( mss::rank::ranks_on_dimm<mss::mc_type::EXPLORER>(i_dimm_target, l_vect) );
 
     // Loop through and get ranks or each
-    for (const auto l_rank_info : l_vect)
+    for (const auto &l_rank_info : l_vect)
     {
         l_dimm_ranks.push_back( l_rank_info.get_port_rank() );
     }

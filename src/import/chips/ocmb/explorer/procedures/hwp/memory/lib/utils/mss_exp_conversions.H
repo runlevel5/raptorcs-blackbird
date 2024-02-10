@@ -100,7 +100,7 @@ inline uint64_t cycles_to_ps(const fapi2::Target<T>& i_target, const uint64_t i_
     uint64_t l_clock_period = 0;
 
     // Each OCMB only has one MEM_PORT
-    for (const auto l_port : mss::find_targets<fapi2::TARGET_TYPE_MEM_PORT>(i_target))
+    for (const auto &l_port : mss::find_targets<fapi2::TARGET_TYPE_MEM_PORT>(i_target))
     {
         FAPI_TRY(attr::get_freq(l_port, l_freq));
     }
