@@ -661,7 +661,7 @@ extern "C"
         {
             FAPI_INF("%s DRAM repairs are disabled, so skipping row repair deployment", mss::c_str(i_target_mba));
 
-            for (const auto l_pair : l_row_repairs)
+            for (const auto &l_pair : l_row_repairs)
             {
                 const auto& l_dimm = l_pair.first;
                 const auto& l_repairs = l_pair.second;
@@ -677,7 +677,7 @@ extern "C"
         }
 
         // Iterate through DRAM repairs structure
-        for (const auto l_pair : l_row_repairs)
+        for (const auto &l_pair : l_row_repairs)
         {
             const auto& l_dimm = l_pair.first;
             const auto& l_repairs = l_pair.second;
