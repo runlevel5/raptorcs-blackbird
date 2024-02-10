@@ -131,7 +131,7 @@ extern "C"
             for (const auto& rp : l_pairs)
             {
                 // Loop through all of the steps (should just be initial pattern write and custom read centering)
-                for(const auto l_step : l_steps)
+                for(const auto &l_step : l_steps)
                 {
                     FAPI_TRY( l_step->execute(p, rp, l_cal_abort_on_error) );
                 }

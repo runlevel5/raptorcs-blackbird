@@ -312,7 +312,7 @@ extern "C"
         const auto l_target_dimm_array = i_target_mba.getChildren<fapi2::TARGET_TYPE_DIMM>();
 
         // call mss_eff_config_read_spd_data()
-        for (const auto l_dimm : l_target_dimm_array)
+        for (const auto &l_dimm : l_target_dimm_array)
         {
             FAPI_TRY(FAPI_ATTR_GET(fapi2::ATTR_CEN_MBA_PORT, l_dimm, l_cur_mba_port), "Error retrieving ATTR_MBA_PORT");
             FAPI_TRY(FAPI_ATTR_GET(fapi2::ATTR_CEN_MBA_DIMM, l_dimm, l_cur_mba_dimm), "Error retrieving ATTR_MBA_DIMM");

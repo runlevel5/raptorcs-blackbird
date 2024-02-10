@@ -3481,7 +3481,7 @@ extern "C" {
         bool l_found_dimm = false;
 
         // Find DIMM target with this port and dimm index
-        for (const auto l_dimm_target : mss::find_targets<fapi2::TARGET_TYPE_DIMM>(i_target))
+        for (const auto &l_dimm_target : mss::find_targets<fapi2::TARGET_TYPE_DIMM>(i_target))
         {
             uint8_t l_this_port = 0;
             uint8_t l_this_dimm = 0;
