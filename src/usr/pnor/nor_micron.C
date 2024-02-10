@@ -159,16 +159,6 @@ errlHndl_t micronFlagStatus( SfcDD* i_sfc )
                 delete l_err;
                 l_err = nullptr;
             }
-            else
-            {
-                //@fixme-RTC:115212 - Create userdetails class
-                l_err->addFFDC( PNOR_COMP_ID,
-                                sfdp,
-                                sizeof(sfdp),
-                                0, // Version
-                                ERRORLOG::ERRL_UDT_NOFORMAT,
-                                false );             // merge
-            }
 
             //Erase & Program error bits are sticky,
             // so they need to be cleared.
