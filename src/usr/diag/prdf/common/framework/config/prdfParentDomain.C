@@ -72,7 +72,7 @@ namespace PRDF
 template<class T>
 ParentDomain<T>::ParentDomain()
 {
-  VectorOfDomainPointerType iv_childrenDomains();
+  VectorOfDomainPointerType iv_childrenDomains;
 }
 
 
