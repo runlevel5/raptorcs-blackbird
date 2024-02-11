@@ -919,12 +919,13 @@ int
 rs4_embed_cmsk( CompressedScanData** io_rs4,
                 CompressedScanData*  i_rs4Cmsk )
 {
-    char* embeddedAddr = (char*)(*io_rs4 + 1);
+    char* embeddedAddr = NULL;
     size_t embeddedSize = be16toh(i_rs4Cmsk->iv_size);
     size_t totalSize   = be16toh((*io_rs4)->iv_size) + embeddedSize;
 
     // Enlarge RS4 container to accomodate cmsk ring
     *io_rs4 = (CompressedScanData*)realloc(*io_rs4, totalSize);
+    embeddedAddr = (char*)(*io_rs4 + 1);
 
     if (!*io_rs4)
     {
