@@ -84,6 +84,11 @@
 #include <secureboot/smf_utils.H>
 #include <secureboot/smf.H>
 #include <isteps/istep_reasoncodes.H>
+#include <kernel/console.H>
+
+#include <xz/xz.h>
+
+#include <console/consoleif.H>
 
 namespace RUNTIME
 {
@@ -1458,6 +1463,64 @@ errlHndl_t populate_HbRsvMem(uint64_t i_nodeId, bool i_master_node)
             //     for now that is hidden by the PNOR-RP.
             uint64_t l_imageStart = l_pnorInfo.vaddr;
 
+            // XZ repository: http://git.tukaani.org/xz.git
+            // Header specifics can be found in xz/doc/xz-file-format.txt
+            const uint8_t HEADER_MAGIC[]= { 0xFD, '7', 'z', 'X', 'Z', 0x00 };
+            uint8_t* l_pnor_header = reinterpret_cast<uint8_t *>(l_imageStart);
+
+            bool l_pnor_is_XZ_compressed = (0 == memcmp(l_pnor_header,
+					HEADER_MAGIC, sizeof(HEADER_MAGIC)));
+
+            uint64_t *l_decompressedBuffer = NULL;
+            if (l_pnor_is_XZ_compressed)
+            {
+                struct xz_buf b;
+                uint64_t maxUncompressedHBRTSizeMB = 32;          // Try to retain some sanity here
+                uint64_t uncompressedSize = l_pnorInfo.size * 16; // FIXME Compression ratios greater than 16:1 will result in a failure to load HBRT
+                if (uncompressedSize > (maxUncompressedHBRTSizeMB * 1024 * 1024))
+                {
+                    uncompressedSize = maxUncompressedHBRTSizeMB * 1024 * 1024;
+                }
+
+		// Allocate memory
+		l_decompressedBuffer = reinterpret_cast<uint64_t *>(malloc(uncompressedSize));
+
+                b.in = reinterpret_cast<uint8_t *>(l_imageStart);
+                b.in_pos = 0;
+                b.in_size = l_pnorInfo.size;
+                b.out = reinterpret_cast<uint8_t *>(l_decompressedBuffer);
+                b.out_pos = 0;
+                b.out_size = uncompressedSize;
+
+                struct xz_dec *s;
+                enum xz_ret ret;
+
+                xz_crc32_init();
+
+                s = xz_dec_init(XZ_SINGLE, 0);
+                if(s == NULL)
+                {
+                    CONSOLE::displayf("hbrt", "XZ decompression failed, HBRT image will not be available");
+                    //FIXME return err;
+                    break;
+                }
+
+                ret = xz_dec_run(s, &b);
+
+                if(ret != XZ_STREAM_END)
+		{
+                    CONSOLE::displayf("hbrt", "XZ decompression failed with return code %d, HBRT image will not be available", ret);
+                    //FIXME return err;
+                    break;
+		}
+
+                //Clean up memory
+                xz_dec_end(s);
+
+                // Redirect buffer
+                l_imageStart = reinterpret_cast<uint64_t>(l_decompressedBuffer);
+            }
+
             // The "VFS_LAST_ADDRESS" variable is 2 pages in.
             uint64_t l_vfsLastAddress =
                 *reinterpret_cast<uint64_t*>(l_imageStart + 2*PAGE_SIZE);
@@ -1508,6 +1571,12 @@ errlHndl_t populate_HbRsvMem(uint64_t i_nodeId, bool i_master_node)
             {
                 break;
             }
+
+            if (l_pnor_is_XZ_compressed)
+            {
+                free(reinterpret_cast<uint8_t *>(l_decompressedBuffer));
+            }
+
         }
 
         ///////////////////////////////////////////////////
