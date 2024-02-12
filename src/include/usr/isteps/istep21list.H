@@ -125,6 +125,7 @@ const DepModInfo  g_istep21Dependancies = {
         DEP_LIB(libpm.so),
         DEP_LIB(libnestmemutils.so),
         DEP_LIB(libimageprocs.so),
+        DEP_LIB(libxz.so),
 #ifdef CONFIG_HTMGT
         DEP_LIB(libhtmgt.so),
         DEP_LIB(libisteps_mss.so),
