@@ -78,7 +78,7 @@ Layout Description
         </side>
     </metadata>
     <section>
-        <description>Hostboot Error Logs (144KiB)</description>
+        <description>Hostboot Error Logs (144K)</description>
         <eyeCatch>HBEL</eyeCatch>
         <physicalOffset>0x8000</physicalOffset>
         <physicalRegionSize>0x24000</physicalRegionSize>
@@ -86,10 +86,9 @@ Layout Description
         <ecc/>
         <reprovision/>
         <clearOnEccErr/>
-        <preserved/>
     </section>
     <section>
-        <description>Guard Data (20KiB)</description>
+        <description>Guard Data (20K)</description>
         <eyeCatch>GUARD</eyeCatch>
         <physicalOffset>0x2C000</physicalOffset>
         <physicalRegionSize>0x5000</physicalRegionSize>
@@ -100,7 +99,7 @@ Layout Description
         <clearOnEccErr/>
     </section>
     <section>
-        <description>Nvram (576KiB)</description>
+        <description>Nvram (576K)</description>
         <eyeCatch>NVRAM</eyeCatch>
         <physicalOffset>0x31000</physicalOffset>
         <physicalRegionSize>0x90000</physicalRegionSize>
@@ -109,7 +108,7 @@ Layout Description
         <reprovision/>
     </section>
     <section>
-        <description>Secure Boot (144KiB)</description>
+        <description>Secure Boot (144K)</description>
         <eyeCatch>SECBOOT</eyeCatch>
         <physicalOffset>0xC1000</physicalOffset>
         <physicalRegionSize>0x24000</physicalRegionSize>
@@ -118,7 +117,7 @@ Layout Description
         <preserved/>
     </section>
     <section>
-        <description>DIMM SPD Cache (288KiB)</description>
+        <description>DIMM SPD Cache (288K)</description>
         <eyeCatch>DJVPD</eyeCatch>
         <!--NOTE: MUST update standalone.simics if offset changes -->
          <physicalOffset>0xE5000</physicalOffset>
@@ -130,7 +129,7 @@ Layout Description
         <clearOnEccErr/>
     </section>
     <section>
-        <description>Module VPD Cache (576KiB)</description>
+        <description>Module VPD Cache (576K)</description>
         <eyeCatch>MVPD</eyeCatch>
         <!--NOTE: MUST update standalone.simics if offset changes -->
         <physicalOffset>0x12D000</physicalOffset>
@@ -142,7 +141,7 @@ Layout Description
         <clearOnEccErr/>
     </section>
     <section>
-        <description>Centaur VPD Cache (288KiB)</description>
+        <description>Centaur VPD Cache (288K)</description>
         <eyeCatch>CVPD</eyeCatch>
         <!--NOTE: MUST update standalone.simics if offset changes -->
         <physicalOffset>0x1BD000</physicalOffset>
@@ -154,7 +153,7 @@ Layout Description
         <clearOnEccErr/>
     </section>
     <section>
-        <description>Hostboot Base (1MiB)</description>
+        <description>Hostboot Base (1M)</description>
         <eyeCatch>HBB</eyeCatch>
         <physicalOffset>0x205000</physicalOffset>
         <physicalRegionSize>0x100000</physicalRegionSize>
@@ -164,7 +163,7 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>Hostboot Data (1.125MiB)</description>
+        <description>Hostboot Data (1.125M)</description>
         <eyeCatch>HBD</eyeCatch>
         <physicalOffset>0x305000</physicalOffset>
         <physicalRegionSize>0x120000</physicalRegionSize>
@@ -173,19 +172,19 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>Hostboot Extended image (16.67MiB w/o ECC)</description>
+        <description>Hostboot Extended image (21.625MB w/o ECC)</description>
         <eyeCatch>HBI</eyeCatch>
         <physicalOffset>0x425000</physicalOffset>
-        <physicalRegionSize>0x12C0000</physicalRegionSize>
+        <physicalRegionSize>0x15A0000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
         <readOnly/>
         <ecc/>
     </section>
     <section>
-        <description>SBE-IPL (Staging Area) (752KiB)</description>
+        <description>SBE-IPL (Staging Area) (520K)</description>
         <eyeCatch>SBE</eyeCatch>
-        <physicalOffset>0x16E5000</physicalOffset>
+        <physicalOffset>0x19C5000</physicalOffset>
         <physicalRegionSize>0xBC000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
@@ -194,9 +193,9 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>HCODE Ref Image (1.125MiB)</description>
+        <description>HCODE Ref Image (1.125MB)</description>
         <eyeCatch>HCODE</eyeCatch>
-        <physicalOffset>0x17A1000</physicalOffset>
+        <physicalOffset>0x1A81000</physicalOffset>
         <physicalRegionSize>0x120000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
@@ -204,37 +203,37 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>Hostboot Runtime Services for Sapphire (8MiB)</description>
+        <description>Hostboot Runtime Services for Sapphire (6MB)</description>
         <eyeCatch>HBRT</eyeCatch>
-        <physicalOffset>0x18C1000</physicalOffset>
-        <physicalRegionSize>0x800000</physicalRegionSize>
+        <physicalOffset>0x1BA1000</physicalOffset>
+        <physicalRegionSize>0x600000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
         <readOnly/>
         <ecc/>
     </section>
     <section>
-        <description>Payload (1MiB)</description>
+        <description>Payload (1MB)</description>
         <eyeCatch>PAYLOAD</eyeCatch>
-        <physicalOffset>0x20C1000</physicalOffset>
+        <physicalOffset>0x21A1000</physicalOffset>
         <physicalRegionSize>0x100000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
         <readOnly/>
     </section>
     <section>
-        <description>Bootloader Kernel (16.67MiB)</description>
+        <description>Bootloader Kernel (21.5MB)</description>
         <eyeCatch>BOOTKERNEL</eyeCatch>
-        <physicalOffset>0x21C1000</physicalOffset>
-        <physicalRegionSize>0x12C0000</physicalRegionSize>
+        <physicalOffset>0x22A1000</physicalOffset>
+        <physicalRegionSize>0x1580000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
         <readOnly/>
     </section>
     <section>
-        <description>OCC Lid (1.125MiB)</description>
+        <description>OCC Lid (1.125M)</description>
         <eyeCatch>OCC</eyeCatch>
-        <physicalOffset>0x3481000</physicalOffset>
+        <physicalOffset>0x3821000</physicalOffset>
         <physicalRegionSize>0x120000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
@@ -242,9 +241,9 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>Checkstop FIR data (12KiB)</description>
+        <description>Checkstop FIR data (12K)</description>
         <eyeCatch>FIRDATA</eyeCatch>
-        <physicalOffset>0x35E1000</physicalOffset>
+        <physicalOffset>0x3941000</physicalOffset>
         <physicalRegionSize>0x3000</physicalRegionSize>
         <side>A</side>
         <ecc/>
@@ -252,27 +251,26 @@ Layout Description
         <clearOnEccErr/>
     </section>
     <section>
-        <description>CAPP Lid (144KiB)</description>
-        <eyeCatch>CAPP</eyeCatch>
-        <physicalOffset>0x35E4000</physicalOffset>
-        <physicalRegionSize>0x24000</physicalRegionSize>
+        <description>PNOR Version (8K)</description>
+        <eyeCatch>VERSION</eyeCatch>
+        <physicalOffset>0x3944000</physicalOffset>
+        <physicalRegionSize>0x2000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
         <readOnly/>
-        <ecc/>
     </section>
     <section>
-        <description>BMC Inventory (36KiB)</description>
+        <description>BMC Inventory (36K)</description>
         <eyeCatch>BMC_INV</eyeCatch>
-        <physicalOffset>0x3608000</physicalOffset>
+        <physicalOffset>0x3968000</physicalOffset>
         <physicalRegionSize>0x9000</physicalRegionSize>
         <side>sideless</side>
         <reprovision/>
     </section>
     <section>
-        <description>Hostboot Bootloader (28KiB)</description>
+        <description>Hostboot Bootloader (28K)</description>
         <eyeCatch>HBBL</eyeCatch>
-        <physicalOffset>0x3611000</physicalOffset>
+        <physicalOffset>0x3971000</physicalOffset>
         <!-- Physical Size includes Header rounded to ECC valid size -->
         <!-- Max size of actual HBBL content is 20K and 22.5K with ECC -->
         <physicalRegionSize>0x7000</physicalRegionSize>
@@ -282,17 +280,17 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>Temporary Attribute Override (32KiB)</description>
+        <description>Temporary Attribute Override (32K)</description>
         <eyeCatch>ATTR_TMP</eyeCatch>
-        <physicalOffset>0x3618000</physicalOffset>
+        <physicalOffset>0x3978000</physicalOffset>
         <physicalRegionSize>0x8000</physicalRegionSize>
         <side>A</side>
         <reprovision/>
     </section>
     <section>
-        <description>Permanent Attribute Override (32KiB)</description>
+        <description>Permanent Attribute Override (32K)</description>
         <eyeCatch>ATTR_PERM</eyeCatch>
-        <physicalOffset>0x3620000</physicalOffset>
+        <physicalOffset>0x3980000</physicalOffset>
         <physicalRegionSize>0x8000</physicalRegionSize>
         <side>A</side>
         <ecc/>
@@ -300,18 +298,9 @@ Layout Description
         <clearOnEccErr/>
     </section>
     <section>
-        <description>PNOR Version (8KiB)</description>
-        <eyeCatch>VERSION</eyeCatch>
-        <physicalOffset>0x3628000</physicalOffset>
-        <physicalRegionSize>0x2000</physicalRegionSize>
-        <side>A</side>
-        <sha512Version/>
-        <readOnly/>
-    </section>
-    <section>
-        <description>IMA Catalog (256KiB)</description>
+        <description>IMA Catalog (256K)</description>
         <eyeCatch>IMA_CATALOG</eyeCatch>
-        <physicalOffset>0x362A000</physicalOffset>
+        <physicalOffset>0x3989000</physicalOffset>
         <physicalRegionSize>0x40000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
@@ -319,18 +308,18 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>Ref Image Ring Overrides (128KiB)</description>
+        <description>Ref Image Ring Overrides (128K)</description>
         <eyeCatch>RINGOVD</eyeCatch>
-        <physicalOffset>0x366A000</physicalOffset>
+        <physicalOffset>0x39C9000</physicalOffset>
         <physicalRegionSize>0x20000</physicalRegionSize>
         <side>A</side>
     </section>
     <section>
-        <description>VFRT data for WOF (3MiB)</description>
+        <description>VFRT data for WOF (3MB)</description>
         <!-- We need 266KB per module sort, going to support
              10 sorts by default, plus ECC  -->
         <eyeCatch>WOFDATA</eyeCatch>
-        <physicalOffset>0x368A000</physicalOffset>
+        <physicalOffset>0x39E9000</physicalOffset>
         <physicalRegionSize>0x300000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
@@ -338,9 +327,9 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>Hostboot deconfig area (20KiB)</description>
+        <description>Hostboot deconfig area (64KB)</description>
         <eyeCatch>HB_VOLATILE</eyeCatch>
-        <physicalOffset>0x398A000</physicalOffset>
+        <physicalOffset>0x3CE9000</physicalOffset>
         <physicalRegionSize>0x5000</physicalRegionSize>
         <side>A</side>
         <reprovision/>
@@ -349,9 +338,9 @@ Layout Description
         <clearOnEccErr/>
     </section>
     <section>
-        <description>Memory config data (56KiB)</description>
+        <description>Memory config data (28K)</description>
         <eyeCatch>MEMD</eyeCatch>
-        <physicalOffset>0x398F000</physicalOffset>
+        <physicalOffset>0x3CEE000</physicalOffset>
         <physicalRegionSize>0xE000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
@@ -359,9 +348,9 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>SecureBoot Key Transition Partition (16KiB)</description>
+        <description>SecureBoot Key Transition Partition (16K)</description>
         <eyeCatch>SBKT</eyeCatch>
-        <physicalOffset>0x399D000</physicalOffset>
+        <physicalOffset>0x3D02000</physicalOffset>
         <physicalRegionSize>0x4000</physicalRegionSize>
         <side>A</side>
         <sha512Version/>
@@ -369,9 +358,9 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>HDAT binary data (32KiB)</description>
+        <description>HDAT binary data (16KB)</description>
         <eyeCatch>HDAT</eyeCatch>
-        <physicalOffset>0x39A1000</physicalOffset>
+        <physicalOffset>0x3D06000</physicalOffset>
         <physicalRegionSize>0x8000</physicalRegionSize>
         <side>sideless</side>
         <sha512Version/>
@@ -379,22 +368,20 @@ Layout Description
         <ecc/>
     </section>
     <section>
-        <description>Ultravisor binary image (1MiB)</description>
+        <description>Ultravisor binary image (1MB)</description>
         <eyeCatch>UVISOR</eyeCatch>
-        <physicalOffset>0x39A9000</physicalOffset>
+        <physicalOffset>0x3D10000</physicalOffset>
         <physicalRegionSize>0x100000</physicalRegionSize>
         <side>sideless</side>
         <sha512Version/>
         <readOnly/>
     </section>
     <section>
-        <description>Hostboot Runtime Proxy (32KiB)</description>
-        <eyeCatch>HBRT_PROXY</eyeCatch>
-        <physicalOffset>0x3AA9000</physicalOffset>
-        <physicalRegionSize>0x8000</physicalRegionSize>
-        <side>A</side>
-        <sha512Version/>
-        <readOnly/>
-        <ecc/>
+        <description>Boot kernel firmware data (1.8MB)</description>
+        <eyeCatch>BOOTKERNFW</eyeCatch>
+        <physicalOffset>0x3E10000</physicalOffset>
+        <physicalRegionSize>0x1E0000</physicalRegionSize>
+        <side>sideless</side>
+        <preserved/>
     </section>
 </pnor>
