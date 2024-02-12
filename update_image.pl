@@ -480,6 +480,11 @@ sub processConvergedSections {
             # Stage the input file
             run_command("cp $sections{$section}{in} "
              . "$scratch_dir/$section.staged");
+            if($section eq "HBRT")
+            {
+                run_command("xz --check=crc32 -9 $scratch_dir/$section.staged");
+                run_command("mv $scratch_dir/$section.staged.xz $scratch_dir/$section.staged");
+            }
 
             # If secureboot compile, there can be extra protected
             # and unprotected versions of the input to stage
@@ -592,6 +597,8 @@ else
     run_command("dd if=$scratch_dir/hostboot_runtime.sha.bin of=$scratch_dir/hostboot.temp.bin ibs=4k conv=sync");
     run_command("cat $hb_image_dir/img/hostboot_runtime.bin >> $scratch_dir/hostboot.temp.bin");
     run_command("dd if=$scratch_dir/hostboot.temp.bin of=$scratch_dir/hostboot_runtime.header.bin ibs=3072K conv=sync");
+    run_command("xz -9 $scratch_dir/hostboot_runtime.header.bin");
+    run_command("mv $scratch_dir/hostboot_runtime.header.bin.xz $scratch_dir/hostboot_runtime.header.bin");
     run_command("ecc --inject $scratch_dir/hostboot_runtime.header.bin --output $scratch_dir/hostboot_runtime.header.bin.ecc --p8");
 
     # Add header and inject ECC into HBI (hostboot extended) partition binary
