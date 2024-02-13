@@ -49,7 +49,7 @@ my $errl_path = $dirname;
 my $fspt_path = $dirname;
 my $img_path = $dirname;
 my $output_path = cwd();
-my $debug = 0;
+my $debug = 1;
 my $usage = 0;
 my $option = "";
 my $esel_file = "";
@@ -64,7 +64,8 @@ my @esel_timestamps = ();
 my $timestamp = "";
 my $txt_file_name = "";
 my $timestamp_found = 0;
-my $useOpalParser = 0;
+my $useOpalParser = 1;
+my $dumpDecodedText = 0;
 
 my %options_table = (
     get_ami_data => 0,
@@ -125,6 +126,7 @@ GetOptions(
     "v+" => \$debug,
     "h" => \$usage,
     "op:+" => \$useOpalParser,
+    "O+" => \$dumpDecodedText,
     ) || printUsage();
 
 if ($usage)
@@ -152,7 +154,7 @@ if (($options_table{"decode_ami_data"} or $options_table{"decode_obmc_data"})
 
 if($ecc_executable eq "")
 {
-    $ecc_executable = "/afs/awd.austin.ibm.com/projects/eclipz/lab/p8/gsiexe/ecc";
+    $ecc_executable = "ecc";
 }
 
 #################################
@@ -487,7 +489,7 @@ sub RemoveEccFromFile
         push @filesToDelete, $esel_file;
     }
 
-    qx/$ecc_executable -R $esel_file -o $output_path"\/"$esel_file_name".noecc" -p/;
+    qx/$ecc_executable -p -R $esel_file -o $output_path"\/"$esel_file_name".noecc" -p/;
     if($?)
     {
         print "***ERROR: Failed to strip ECC from $esel_file\n";
@@ -533,12 +535,23 @@ sub DecodeBinarySelData
         }
         else
         {
-            $cmd =  "$cd_syms_dir $fspt_path $errl_path/opal-elog-parse -f $bin_file_name -a 2>&1";
+            if (-e "/usr/sbin/opal-elog-parse")
+            {
+                $cmd =  "$cd_syms_dir $fspt_path /usr/sbin/opal-elog-parse -f $bin_file_name -a 2>&1";
+            }
+            else
+            {
+                $cmd =  "$cd_syms_dir $fspt_path opal-elog-parse -f $bin_file_name -a 2>&1";
+            }
         }
         $debug && print "$cmd\n";
         my @txt = qx/$cmd/;                # Execute the command
         print TXT_FILE " @txt";
         ($debug > 1) && print " @txt";
+        if ($dumpDecodedText)
+        {
+            print @txt
+        }
 
         close TXT_FILE;
     }
