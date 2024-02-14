@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later
 /*
  * Copyright 2017-2019 IBM Corp.
- * Copyright 2018-2019 Raptor Engineering, LLC
+ * Copyright 2018-2024 Raptor Engineering, LLC
+ * Copyright 2019 Stewart Smith
  */
 
 #include <skiboot.h>
@@ -10,6 +11,7 @@
 #include <chip.h>
 #include <ipmi.h>
 #include <psi.h>
+#include <lpc.h>
 #include <npu-regs.h>
 
 #include "astbmc.h"
@@ -58,10 +60,47 @@ static bool talos_probe(void)
 	return true;
 }
 
+static int64_t talos_write_oppanel_async(uint64_t async_token __unused,
+					oppanel_line_t *lines,
+					uint64_t num_lines)
+{
+	uint8_t *line;
+	int len;
+
+	if (num_lines != 1)
+		return OPAL_PARAMETER;
+
+	line = (void *) be64_to_cpu(lines[0].line);
+	len = be64_to_cpu(lines[0].line_len);
+
+	if (len > 0)
+		lpc_probe_write(OPAL_LPC_IO, 0x80, line[0], 1);
+	if (len > 1)
+		lpc_probe_write(OPAL_LPC_IO, 0x81, line[1], 1);
+	if (len > 2)
+		lpc_probe_write(OPAL_LPC_IO, 0x82, line[2], 1);
+
+	return OPAL_SUCCESS;
+}
+
+static void talos_init(void)
+{
+	struct dt_node *oppanel;
+
+	astbmc_init();
+
+	opal_register(OPAL_WRITE_OPPANEL_ASYNC, talos_write_oppanel_async, 3);
+
+	oppanel = dt_new(opal_node, "oppanel");
+	dt_add_property_cells(oppanel, "#length", 3);
+	dt_add_property_cells(oppanel, "#lines", 1);
+	dt_add_property_strings(oppanel, "compatible", "ibm,opal-oppanel", "rcs,ipl-observer");
+}
+
 DECLARE_PLATFORM(talos) = {
 	.name			= "Talos",
 	.probe			= talos_probe,
-	.init			= astbmc_init,
+	.init			= talos_init,
 	.start_preload_resource	= flash_start_preload_resource,
 	.resource_loaded	= flash_resource_loaded,
 	.bmc			= &bmc_plat_ast2500_openbmc,
