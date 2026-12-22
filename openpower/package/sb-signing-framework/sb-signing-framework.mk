@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-SB_SIGNING_FRAMEWORK_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/sb-signing-framework
+SB_SIGNING_FRAMEWORK_SITE ?= https://github.com/open-power/sb-signing-framework
 SB_SIGNING_FRAMEWORK_SITE_METHOD = git
 
 SB_SIGNING_FRAMEWORK_LICENSE = Apache-2.0
