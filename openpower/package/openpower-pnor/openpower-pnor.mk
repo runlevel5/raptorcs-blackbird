@@ -4,9 +4,8 @@
 #
 ################################################################################
 
-OPENPOWER_PNOR_VERSION ?= 92c0451c4a041562060bbee04b002f08fd164570
-OPENPOWER_PNOR_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/pnor
-OPENPOWER_PNOR_SITE_METHOD = git
+OPENPOWER_PNOR_VERSION ?= c68fd659db025a444d73226c9f56630f3d429cfc
+OPENPOWER_PNOR_SITE ?= $(call github,runlevel5,raptorcs-blackbird,$(OPENPOWER_PNOR_VERSION))
 
 OPENPOWER_PNOR_LICENSE = Apache-2.0
 OPENPOWER_PNOR_LICENSE_FILES = LICENSE
