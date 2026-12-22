@@ -16,7 +16,7 @@ index cbeac6990..e39e1f778 100644
 +	 * DVO output on Blackbird systems and set SIL164 chip type as
 +	 * interim solution pending proper ITE driver.
 +	 */
-+	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xff, 0x80);
++	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x7f, 0x80);
 +
  	/*
  	 * On AST GEN4+, look at the configuration set by the SoC in

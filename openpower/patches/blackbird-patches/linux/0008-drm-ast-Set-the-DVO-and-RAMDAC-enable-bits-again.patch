@@ -1,0 +1,93 @@
+From: Trung Lê <8@tle.id.au>
+Subject: [PATCH] drm/ast: Set the DVO and RAMDAC enable bits again
+
+ast_set_index_reg_mask() used to write (old & mask) | value. It now drops
+the bits of the value that are inside the mask of bits to preserve, but
+some of its callers still pass a value like that and rely on the old
+behaviour:
+
+- "Enable DVO" writes 0x80 to VGACRA3 with a mask of 0xcf, which keeps
+  bit 7 as it was instead of setting it, so the digital video output is
+  never switched on.
+- "Enable RAMDAC for A1" writes to VGACRB6 with a mask of 0xff, which
+  writes nothing.
+
+Give each the mask that has the effect it had before.
+
+Without the first, a machine whose firmware does not initialise the
+graphics chip, such as an OpenPOWER machine, gets no signal from a
+transmitter on the digital video output.
+---
+--- a/drivers/gpu/drm/ast/ast_2000.c
++++ b/drivers/gpu/drm/ast/ast_2000.c
+@@ -65,7 +65,7 @@
+ 
+ 	/* Enable RAMDAC for A1 */
+ 	reg = 0x04;
+-	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, 0xff, reg);
++	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, (u8)~reg, reg);
+ }
+ 
+ static const struct ast_dramstruct ast2000_dram_table_data[] = {
+@@ -139,7 +139,7 @@
+ 	} else {
+ 		if (ast->tx_chip == AST_TX_SIL164) {
+ 			/* Enable DVO */
+-			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 		}
+ 	}
+ 
+--- a/drivers/gpu/drm/ast/ast_2100.c
++++ b/drivers/gpu/drm/ast/ast_2100.c
+@@ -385,7 +385,7 @@
+ 	} else {
+ 		if (ast->tx_chip == AST_TX_SIL164) {
+ 			/* Enable DVO */
+-			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 		}
+ 	}
+ 
+--- a/drivers/gpu/drm/ast/ast_2300.c
++++ b/drivers/gpu/drm/ast/ast_2300.c
+@@ -69,7 +69,7 @@
+ 	/* Enable RAMDAC for A1 */
+ 	reg = 0x04;
+ 	reg |= 0x20;
+-	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, 0xff, reg);
++	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, (u8)~reg, reg);
+ }
+ 
+ /* AST 2300 DRAM settings */
+@@ -1320,7 +1320,7 @@
+ 	} else {
+ 		if (ast->tx_chip == AST_TX_SIL164) {
+ 			/* Enable DVO */
+-			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 		}
+ 	}
+ 
+--- a/drivers/gpu/drm/ast/ast_2500.c
++++ b/drivers/gpu/drm/ast/ast_2500.c
+@@ -566,7 +566,7 @@
+ 	} else {
+ 		if (ast->tx_chip == AST_TX_SIL164) {
+ 			/* Enable DVO */
+-			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++			ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 		}
+ 	}
+ 
+--- a/drivers/gpu/drm/ast/ast_dp501.c
++++ b/drivers/gpu/drm/ast/ast_dp501.c
+@@ -408,7 +408,7 @@
+ 	ast_moutdwm(ast, AST_REG_SCU02C, scu02c);
+ 
+ 	/* Init VGA DVO Settings */
+-	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xcf, 0x80);
++	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0x4f, 0x80);
+ 	return true;
+ }
+ 
