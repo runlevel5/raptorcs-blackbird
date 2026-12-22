@@ -9,7 +9,6 @@ Signed-off-by: Joel Stanley <joel@jms.id.au>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/Makefile b/Makefile
-index 92accf2ddc08..18dcc81a67e4 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -2,7 +2,7 @@

@@ -1,4 +1,4 @@
 [submodule "buildroot"]
 	path = buildroot
-	branch = 2022.02-op-build
-	url = https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/buildroot
+	branch = 2025.02-op-build
+	url = https://github.com/open-power/buildroot
