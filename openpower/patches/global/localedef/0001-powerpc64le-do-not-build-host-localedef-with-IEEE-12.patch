@@ -1,0 +1,28 @@
+From: Trung Lê <8@tle.id.au>
+Subject: [PATCH] powerpc64le: do not build host localedef with IEEE 128-bit long double
+
+On a powerpc64le build machine, glibc builds every object with
+-mabi=ieeelongdouble. The in-tree headers then redirect printf-family
+calls to the *ieee128 symbols, which the build machine's C library may
+not provide (glibc < 2.32), and linking localedef fails with undefined
+references to __fprintfieee128 and friends.
+
+localedef runs on the build machine and does not use long double, so
+build it with the compiler's default long double format.
+
+---
+ sysdeps/powerpc/powerpc64/le/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sysdeps/powerpc/powerpc64/le/Makefile b/sysdeps/powerpc/powerpc64/le/Makefile
+--- a/sysdeps/powerpc/powerpc64/le/Makefile
++++ b/sysdeps/powerpc/powerpc64/le/Makefile
+@@ -22,7 +22,7 @@
+ ifeq ($(build-shared),yes)
+
+ # Build everything with IEEE 128-bit long double.
+-sysdep-CFLAGS += -mabi=ieeelongdouble -Wno-psabi $(no-gnu-attribute-CFLAGS)
++sysdep-CFLAGS += -Wno-psabi $(no-gnu-attribute-CFLAGS)
+
+ before-compile += $(common-objpfx)no_ldbl_gnu_attribute.bin
+
