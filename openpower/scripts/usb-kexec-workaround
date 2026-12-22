@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# Deregister the USB controllers before the next kernel is started with
+# kexec, to work around a bug in the TI controllers. busybox init runs the
+# "shutdown" actions before the "restart" action that does the kexec.
+
+set -o nounset
+
+inittab="$TARGET_DIR/etc/inittab"
+
+if ! grep -q 'rmmod xhci_pci' "$inittab"; then
+	printf 'null::shutdown:/sbin/rmmod xhci_pci\nnull::shutdown:/sbin/rmmod xhci_hcd\n' >> "$inittab"
+fi
