@@ -4,9 +4,8 @@
 #
 ################################################################################
 
-HCODE_VERSION ?= 9b705d0ea0ab332bf4a060478157beaece661134
-HCODE_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/hcode
-HCODE_SITE_METHOD = git
+HCODE_VERSION ?= 221130e3e1eb7a4d9cdf5cf2cfe3bcdc1dce79ee
+HCODE_SITE ?= $(call github,runlevel5,raptorcs-blackbird,$(HCODE_VERSION))
 
 HCODE_LICENSE = Apache-2.0
 
