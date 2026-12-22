@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+Date: Tue, 22 Dec 2026 14:51:09 +1100
+Subject: [PATCH 7/7] drm/amdgpu: do not unload MP1 at shutdown on PowerNV
+ (OPAL)
+
+Local backport for the petitboot kernel. OPAL does not reset a card between
+kernels, so the kernel that petitboot kexecs finds the SMU unloaded and its
+reset is refused.
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index 5bd34ee27..427071c06 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -56,6 +56,10 @@
+ #include "../amdxcp/amdgpu_xcp_drv.h"
+ #include "amdgpu_ualink.h"
+ 
++#ifdef CONFIG_PPC_POWERNV
++#include <asm/firmware.h>
++#endif
++
+ /*
+  * KMS wrapper.
+  * - 3.0.0 - initial driver
+@@ -2618,6 +2622,20 @@ amdgpu_pci_remove(struct pci_dev *pdev)
+ 	pci_wait_for_pending_transaction(pdev);
+ }
+ 
++/*
++ * OPAL firmware neither power cycles nor resets a card when the machine is
++ * restarted or when petitboot kexecs the next kernel. An SMU that has been
++ * told to unload then refuses the reset that the next driver instance needs.
++ */
++static bool amdgpu_no_platform_reset_on_restart(void)
++{
++#ifdef CONFIG_PPC_POWERNV
++	return firmware_has_feature(FW_FEATURE_OPAL);
++#else
++	return false;
++#endif
++}
++
+ static void
+ amdgpu_pci_shutdown(struct pci_dev *pdev)
+ {
+@@ -2636,7 +2654,7 @@ amdgpu_pci_shutdown(struct pci_dev *pdev)
+ 	 * unfortunately we can't detect certain
+ 	 * hypervisors so just do this all the time.
+ 	 */
+-	if (!amdgpu_passthrough(adev))
++	if (!amdgpu_passthrough(adev) && !amdgpu_no_platform_reset_on_restart())
+ 		adev->mp1_state = PP_MP1_STATE_UNLOAD;
+ 	amdgpu_device_prepare(dev);
+ 	amdgpu_device_suspend(dev, true);

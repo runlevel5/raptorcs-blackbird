@@ -1,1 +1,22 @@
-../../../linux/0004-Force-ASpeed-RAMDAC-palette-reset.patch
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Raptor Engineering Development Team <support@raptorengineering.com>
+Date: Fri, 2 Feb 2018 07:37:41 -0600
+Subject: [PATCH 4/7] Force ASpeed RAMDAC palette reset
+
+---
+ drivers/gpu/drm/ast/ast_drv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/ast/ast_drv.c b/drivers/gpu/drm/ast/ast_drv.c
+index ee49cda20..0e195fb3f 100644
+--- a/drivers/gpu/drm/ast/ast_drv.c
++++ b/drivers/gpu/drm/ast/ast_drv.c
+@@ -44,7 +44,7 @@
+ #include "ast_drv.h"
+ 
+ static int ast_modeset = -1;
+-static int ast_resetpalette = -1;
++static int ast_resetpalette = 1;
+ 
+ MODULE_PARM_DESC(modeset, "Disable/Enable modesetting");
+ MODULE_PARM_DESC(resetpalette, "Disable/Enable palette reset on load");

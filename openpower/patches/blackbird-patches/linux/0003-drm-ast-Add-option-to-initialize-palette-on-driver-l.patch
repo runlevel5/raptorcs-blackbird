@@ -1,1 +1,89 @@
-../../../linux/0003-drm-ast-Add-option-to-initialize-palette-on-driver-l.patch
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Timothy Pearson <tpearson@raptorengineering.com>
+Date: Fri, 9 Feb 2024 16:22:29 -0600
+Subject: [PATCH 3/7] drm/ast: Add option to initialize palette on driver load
+
+Non-x86 systems, such as OpenPOWER and ARM machines, do not execute the ASPEED-
+provided option ROM on system start.  As a result, the VGA palette registers
+remain uninitialized, leading to odd colors and generally hard to read output
+on the VGA port.
+
+Add a new module option, ast_resetpalette, to enable loading a linear greyscale
+palette into the VGA RAMDAC.  This option is intended for use by the first Linux
+kernel to load after initial power on, such as the skiroot kernel on OpenPOWER
+systems.
+
+Signed-off-by: Timothy Pearson <tpearson@raptorengineering.com>
+
+[Ported to Linux 7.4: the driver now has one device creation function
+per chip generation, so the palette is loaded from the probe function,
+and the helper uses the current register names.]
+---
+ drivers/gpu/drm/ast/ast_drv.c | 12 ++++++++++++
+ drivers/gpu/drm/ast/ast_drv.h | 14 ++++++++++++++
+ 2 files changed, 26 insertions(+)
+
+diff --git a/drivers/gpu/drm/ast/ast_drv.c b/drivers/gpu/drm/ast/ast_drv.c
+index ba6cf5fa9..ee49cda20 100644
+--- a/drivers/gpu/drm/ast/ast_drv.c
++++ b/drivers/gpu/drm/ast/ast_drv.c
+@@ -1,5 +1,6 @@
+ /*
+  * Copyright 2012 Red Hat Inc.
++ * Copyright 2024 Raptor Engineering, LLC.
+  *
+  * Permission is hereby granted, free of charge, to any person obtaining a
+  * copy of this software and associated documentation files (the
+@@ -43,9 +44,12 @@
+ #include "ast_drv.h"
+ 
+ static int ast_modeset = -1;
++static int ast_resetpalette = -1;
+ 
+ MODULE_PARM_DESC(modeset, "Disable/Enable modesetting");
++MODULE_PARM_DESC(resetpalette, "Disable/Enable palette reset on load");
+ module_param_named(modeset, ast_modeset, int, 0400);
++module_param_named(resetpalette, ast_resetpalette, int, 0400);
+ 
+ /*
+  * Register access
+@@ -490,6 +494,14 @@ static int ast_pci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		return PTR_ERR(drm);
+ 	pci_set_drvdata(pdev, drm);
+ 
++	if (ast_resetpalette == 1) {
++		struct ast_device *ast = to_ast_device(drm);
++		int index;
++
++		for (index = 0x00; index < 0x100; index++)
++			ast_load_palette_index(ast, index, index, index, index);
++	}
++
+ 	ret = drm_dev_register(drm, ent->driver_data);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/gpu/drm/ast/ast_drv.h b/drivers/gpu/drm/ast/ast_drv.h
+index 4f221b848..ffb0d8fcd 100644
+--- a/drivers/gpu/drm/ast/ast_drv.h
++++ b/drivers/gpu/drm/ast/ast_drv.h
+@@ -333,6 +333,20 @@ static inline void ast_set_index_reg_mask(struct ast_device *ast, u32 base, u8 i
+ 	__ast_write8_i_masked(ast->ioregs, base, index, preserve_mask, val);
+ }
+ 
++static inline void ast_load_palette_index(struct ast_device *ast,
++					  u8 index, u8 red, u8 green,
++					  u8 blue)
++{
++	ast_io_write8(ast, AST_IO_VGADWR, index);
++	ast_io_read8(ast, AST_IO_VGASRI);
++	ast_io_write8(ast, AST_IO_VGAPDR, red);
++	ast_io_read8(ast, AST_IO_VGASRI);
++	ast_io_write8(ast, AST_IO_VGAPDR, green);
++	ast_io_read8(ast, AST_IO_VGASRI);
++	ast_io_write8(ast, AST_IO_VGAPDR, blue);
++	ast_io_read8(ast, AST_IO_VGASRI);
++}
++
+ /*
+  * Register access
+  */

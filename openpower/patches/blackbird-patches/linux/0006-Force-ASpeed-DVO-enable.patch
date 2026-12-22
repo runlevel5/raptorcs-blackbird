@@ -1,1 +1,23 @@
-../../../linux/0006-Force-ASpeed-DVO-enable.patch
+diff --git a/drivers/gpu/drm/ast/ast_2300.c b/drivers/gpu/drm/ast/ast_2300.c
+index cbeac6990..e39e1f778 100644
+--- a/drivers/gpu/drm/ast/ast_2300.c
++++ b/drivers/gpu/drm/ast/ast_2300.c
+@@ -1333,10 +1333,17 @@ int ast_2300_post(struct ast_device *ast)
+ 
+ void ast_2300_detect_tx_chip(struct ast_device *ast)
+ {
+-	enum ast_tx_chip tx_chip = AST_TX_NONE;
++	enum ast_tx_chip tx_chip = AST_TX_SIL164;
+ 	struct drm_device *dev = &ast->base;
+ 	u8 vgacrd1;
+ 
++	/*
++	 * VGACRA3 Enhanced Color Mode Register, unconditionally enable
++	 * DVO output on Blackbird systems and set SIL164 chip type as
++	 * interim solution pending proper ITE driver.
++	 */
++	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xa3, 0xff, 0x80);
++
+ 	/*
+ 	 * On AST GEN4+, look at the configuration set by the SoC in
+ 	 * the SOC scratch register #1 bits 11:8 (interestingly marked
