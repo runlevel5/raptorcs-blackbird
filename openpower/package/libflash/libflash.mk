@@ -4,9 +4,8 @@
 #
 ################################################################################
 
-LIBFLASH_VERSION = ecb1dc7cab58de1261ebf8708b5e99113724e3f7
-LIBFLASH_SITE = https://gitlab.raptorengineering.com/openpower-firmware/talos-skiboot
-LIBFLASH_SITE_METHOD = git
+LIBFLASH_VERSION = $(call qstrip,$(BR2_SKIBOOT_VERSION))
+LIBFLASH_SITE = $(call github,runlevel5,raptorcs-blackbird,$(LIBFLASH_VERSION))
 
 LIBFLASH_INSTALL_STAGING = YES
 LIBFLASH_INSTALL_TARGET = YES
