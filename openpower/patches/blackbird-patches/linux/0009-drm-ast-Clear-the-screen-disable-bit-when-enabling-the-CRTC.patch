@@ -1,0 +1,21 @@
+From: Trung Lê <8@tle.id.au>
+Subject: [PATCH] drm/ast: Clear the screen disable bit when enabling the CRTC
+
+The mode setting code used to clear the screen disable bit of the
+sequencer's clocking mode register (SR01 bit 5) when it switched the
+display on. It now preserves that bit, and nothing else clears it, so
+the screen stays blank if the bit is set when the driver loads.
+
+That can be so on a machine whose firmware does not initialise the
+graphics chip, where this driver is the first thing to program it.
+---
+--- a/drivers/gpu/drm/ast/ast_mode.c
++++ b/drivers/gpu/drm/ast/ast_mode.c
+@@ -855,6 +855,7 @@ static void ast_crtc_helper_atomic_enable(struct drm_crtc *crtc, struct drm_atomic_commit *state)
+ 	vgacr17 |= AST_IO_VGACR17_SYNC_ENABLE;
+ 	vgacrb6 &= ~(AST_IO_VGACRB6_VSYNC_OFF | AST_IO_VGACRB6_HSYNC_OFF);
+ 
++	ast_set_index_reg_mask(ast, AST_IO_VGASRI, 0x01, (u8)~AST_IO_VGASR1_SD, 0x00);
+ 	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0x17, 0x7f, vgacr17);
+ 	ast_set_index_reg_mask(ast, AST_IO_VGACRI, 0xb6, 0xfc, vgacrb6);
+ }
