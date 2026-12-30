@@ -13,10 +13,10 @@ diff --git a/Makefile b/Makefile
 +++ b/Makefile
 @@ -2,7 +2,7 @@
  VERSION = 6
- PATCHLEVEL = 6
- SUBLEVEL = 16
+ PATCHLEVEL = 12
+ SUBLEVEL = 123
 -EXTRAVERSION =
 +EXTRAVERSION = -openpower1
- NAME = Hurr durr I'ma ninja sloth
+ NAME = Baby Opossum Posse
  
  # *DOCUMENTATION*
